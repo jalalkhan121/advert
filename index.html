@@ -3,123 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jalal Khan - YouTube & TikTok Advertising</title>
+<title>AdView - Video Advertising</title>
 <style>
-:root{--bg:#0d0d10;--card:#17171c;--red:#ff3b5c;--pink:#ff6ea8;--text:#f2f2f5;--sub:#a8a8b3}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 5%;background:rgba(13,13,16,0.95);border-bottom:1px solid #2a2a30}
-.logo{font-weight:bold;font-size:20px;background:linear-gradient(90deg,var(--red),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.links{display:flex;gap:20px;flex-wrap:wrap}
-.links a{color:var(--sub);text-decoration:none;font-size:15px}
-.links a:hover{color:var(--pink)}
-section{padding:70px 5%}
-.hero{text-align:center;padding:110px 5%}
-.hero h1{font-size:40px;margin-bottom:14px;line-height:1.3}
-.hero p{color:var(--sub);font-size:18px;margin-bottom:26px}
-.btn{display:inline-block;background:linear-gradient(90deg,var(--red),var(--pink));color:#fff;border:none;padding:13px 28px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;text-decoration:none}
-h2{font-size:30px;text-align:center;margin-bottom:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1000px;margin:0 auto}
-.card{background:var(--card);border:1px solid #2a2a30;border-radius:12px;padding:24px}
-.card .icon{font-size:30px;margin-bottom:8px}
-.card h3{font-size:18px;margin-bottom:6px}
-.card p{color:var(--sub);font-size:14px}
-.about p{color:var(--sub);text-align:center;max-width:650px;margin:0 auto 30px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:600px;margin:0 auto}
-.stat{background:var(--card);border:1px solid #2a2a30;border-radius:12px;text-align:center;padding:18px 8px}
-.stat .n{font-size:26px;font-weight:bold;color:var(--pink)}
-.stat .l{font-size:13px;color:var(--sub)}
-.contact-info{display:flex;flex-direction:column;gap:8px;text-align:center;margin-bottom:26px}
-.contact-info a{color:var(--pink);text-decoration:none}
-form{display:flex;flex-direction:column;gap:6px;max-width:420px;margin:0 auto}
-input,textarea{background:var(--card);border:1px solid #333;color:var(--text);border-radius:8px;padding:12px;font-size:15px;font-family:inherit}
-textarea{min-height:100px;resize:vertical}
-.err{color:#ff8a8a;font-size:13px;min-height:16px}
-.thanks{display:none;color:var(--pink);text-align:center;margin-top:10px}
-footer{text-align:center;padding:20px;font-size:14px;color:var(--sub);border-top:1px solid #2a2a30}
-@media(max-width:600px){.hero h1{font-size:28px}.links{gap:12px}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #eaeded; color: #0f1111; }
+a { text-decoration: none; color: inherit; }
+
+/* ---------- Header ---------- */
+.header { background: #131921; color: #fff; display: flex; align-items: center; gap: 15px; padding: 10px 20px; position: sticky; top: 0; z-index: 100; }
+.logo { font-size: 26px; font-weight: bold; }
+.logo span { color: #ff9900; }
+.search { flex: 1; display: flex; }
+.search input { flex: 1; padding: 10px; border: none; border-radius: 4px 0 0 4px; font-size: 15px; }
+.search button { background: #febd69; border: none; padding: 0 18px; border-radius: 0 4px 4px 0; cursor: pointer; font-size: 16px; }
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { padding: 8px 10px; border: 1px solid transparent; border-radius: 3px; }
+.nav-links a:hover { border-color: #fff; }
+.menu-btn { display: none; background: none; border: none; color: #fff; font-size: 28px; cursor: pointer; }
+
+/* ---------- Mobile side menu ---------- */
+.side-menu { position: fixed; top: 0; left: -280px; width: 270px; height: 100%; background: #232f3e; color: #fff; z-index: 300; transition: left 0.3s ease; padding-top: 20px; touch-action: pan-y; }
+.side-menu.open { left: 0; }
+.side-menu .menu-title { padding: 15px 20px; font-size: 20px; font-weight: bold; background: #131921; margin-top: -20px; margin-bottom: 10px; }
+.side-menu a { display: block; padding: 15px 20px; border-bottom: 1px solid #3a4553; }
+.side-menu a:hover { background: #37475a; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; opacity: 0; visibility: hidden; transition: 0.3s; }
+.overlay.show { opacity: 1; visibility: visible; }
+
+/* ---------- Hero ---------- */
+.hero { background: linear-gradient(135deg, #232f3e, #37475a); color: #fff; text-align: center; padding: 70px 20px; }
+.hero h1 { font-size: 38px; margin-bottom: 12px; }
+.hero p { font-size: 18px; margin-bottom: 25px; color: #ddd; }
+.btn { display: inline-block; background: #ff9900; color: #111; padding: 12px 28px; border-radius: 6px; font-weight: bold; border: none; cursor: pointer; font-size: 16px; }
+.btn:hover { background: #e68a00; }
+
+/* ---------- Sections ---------- */
+section { max-width: 1200px; margin: 25px auto; padding: 0 15px; }
+.card-box { background: #fff; padding: 25px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+h2 { margin-bottom: 18px; font-size: 26px; }
+
+/* ---------- Video grid ---------- */
+.video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.video-card { background: #fff; padding: 15px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.video-card h3 { margin-bottom: 10px; }
+.video-card .badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 3px; color: #fff; margin-bottom: 10px; }
+.yt { background: #ff0000; }
+.tt { background: #000; }
+.video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 4px; }
+.video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.tiktok-wrap { display: flex; justify-content: center; }
+
+/* ---------- Services ---------- */
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.service { background: #fff; padding: 25px; border-radius: 6px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.service .icon { font-size: 40px; margin-bottom: 10px; }
+.service h3 { margin-bottom: 8px; }
+.service p { color: #555; font-size: 15px; }
+.service:hover { transform: translateY(-4px); transition: 0.2s; }
+
+/* ---------- Contact ---------- */
+form { display: grid; gap: 12px; max-width: 500px; }
+form input, form textarea { padding: 12px; border: 1px solid #aaa; border-radius: 4px; font-size: 15px; font-family: inherit; }
+form textarea { min-height: 110px; }
+
+/* ---------- Footer ---------- */
+footer { background: #232f3e; color: #ddd; text-align: center; padding: 25px; margin-top: 30px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .menu-btn { display: block; }
+  .hero h1 { font-size: 28px; }
+  .logo { font-size: 22px; }
+}
 </style>
 </head>
 <body>
 
-<nav>
-  <span class="logo">Jalal Khan</span>
-  <div class="links">
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#about">About Us</a>
-    <a href="#contact">Contact</a>
+<!-- Header -->
+<header class="header">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+  <a href="#home" class="logo">Ad<span>View</span></a>
+  <div class="search">
+    <input type="text" placeholder="Search ads, videos, services...">
+    <button>&#128269;</button>
   </div>
-</nav>
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-<section class="hero" id="home">
-  <h1>Grow Your Business with YouTube & TikTok Ads</h1>
-  <p>Performance-driven video advertising that turns views into customers.</p>
-  <a class="btn" href="#contact">Get a Free Quote</a>
+<!-- Mobile side menu (swipe / drag) -->
+<div class="overlay" id="overlay"></div>
+<aside class="side-menu" id="sideMenu">
+  <div class="menu-title">Hello, Welcome</div>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+</aside>
+
+<!-- Home -->
+<div class="hero" id="home">
+  <h1>Grow Your Brand with Video Ads</h1>
+  <p>Reach millions of people on YouTube and TikTok.</p>
+  <a href="#contact" class="btn">Start Advertising</a>
+</div>
+
+<!-- Video ads -->
+<section id="videos">
+  <h2>Featured Video Ads</h2>
+  <div class="video-grid">
+
+    <div class="video-card">
+      <span class="badge yt">YouTube</span>
+      <h3>YouTube Ad Campaign</h3>
+      <div class="video-wrap">
+        <!-- Replace VIDEO_ID with your own YouTube video ID -->
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <span class="badge yt">YouTube</span>
+      <h3>Product Promo Video</h3>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <span class="badge tt">TikTok</span>
+      <h3>TikTok Ad Campaign</h3>
+      <div class="tiktok-wrap">
+        <!-- Replace the data-video-id with your own TikTok video ID -->
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@username/video/VIDEO_ID" data-video-id="VIDEO_ID" style="max-width:325px;min-width:280px;">
+          <section></section>
+        </blockquote>
+      </div>
+    </div>
+
+  </div>
 </section>
 
+<!-- About -->
+<section id="about">
+  <div class="card-box">
+    <h2>About Us</h2>
+    <p>AdView is a video advertising company. We create and promote short, powerful ads on YouTube and TikTok so that your business reaches the right audience and grows faster.</p>
+  </div>
+</section>
+
+<!-- Services -->
 <section id="services">
   <h2>Our Services</h2>
-  <div class="cards">
-    <div class="card"><div class="icon">▶️</div><h3>YouTube Video Ads</h3><p>Skippable and bumper campaigns that convert.</p></div>
-    <div class="card"><div class="icon">🎵</div><h3>TikTok Ads</h3><p>Native, trend-driven ad creatives.</p></div>
-    <div class="card"><div class="icon">👥</div><h3>Influencer Marketing</h3><p>Partnering with creators that fit your brand.</p></div>
-    <div class="card"><div class="icon">🎬</div><h3>Video Production</h3><p>Scripting, filming and editing in-house.</p></div>
-    <div class="card"><div class="icon">📊</div><h3>Campaign Analytics</h3><p>Clear reporting tied to real results.</p></div>
+  <div class="services">
+    <div class="service"><div class="icon">&#127916;</div><h3>YouTube Ads</h3><p>Video ads placed before and inside popular videos.</p></div>
+    <div class="service"><div class="icon">&#128241;</div><h3>TikTok Ads</h3><p>Short viral-style ads for young audiences.</p></div>
+    <div class="service"><div class="icon">&#9998;</div><h3>Video Production</h3><p>Scripts, shooting and editing done for you.</p></div>
+    <div class="service"><div class="icon">&#128200;</div><h3>Campaign Reports</h3><p>Clear numbers on views, clicks and results.</p></div>
   </div>
 </section>
 
-<section class="about" id="about">
-  <h2>About Us</h2>
-  <p>Jalal Khan is an advertising agency built around short-form video. We help brands reach the right audience on YouTube and TikTok with creative that performs, backed by data at every step.</p>
-  <div class="stats">
-    <div class="stat"><div class="n">100+</div><div class="l">Campaigns</div></div>
-    <div class="stat"><div class="n">50+</div><div class="l">Clients</div></div>
-    <div class="stat"><div class="n">5M+</div><div class="l">Views</div></div>
-  </div>
-</section>
-
+<!-- Contact -->
 <section id="contact">
-  <h2>Contact Us</h2>
-  <div class="contact-info">
-    <span>📧 <a href="mailto:jalalkhan121@gmail.com">jalalkhan121@gmail.com</a></span>
-    <span>📞 <a href="tel:+923027549807">+92 302 754 9807</a></span>
+  <div class="card-box">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Your email" required>
+      <textarea placeholder="Your message" required></textarea>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
   </div>
-  <form id="form" novalidate>
-    <input type="text" id="name" placeholder="Your name">
-    <div class="err" id="errName"></div>
-    <input type="email" id="email" placeholder="Your email">
-    <div class="err" id="errEmail"></div>
-    <textarea id="msg" placeholder="Your message"></textarea>
-    <div class="err" id="errMsg"></div>
-    <button type="submit" class="btn">Send Message</button>
-    <div class="thanks" id="thanks">Thanks! We'll get back to you soon.</div>
-  </form>
 </section>
 
-<footer>&copy; Jalal Khan</footer>
+<footer>&copy; 2026 AdView. All rights reserved.</footer>
 
+<script async src="https://www.tiktok.com/embed.js"></script>
 <script>
-var form=document.getElementById('form');
-var name=document.getElementById('name');
-var email=document.getElementById('email');
-var msg=document.getElementById('msg');
-var errName=document.getElementById('errName');
-var errEmail=document.getElementById('errEmail');
-var errMsg=document.getElementById('errMsg');
-var thanks=document.getElementById('thanks');
-form.addEventListener('submit',function(e){
+const menu = document.getElementById('sideMenu');
+const overlay = document.getElementById('overlay');
+const menuBtn = document.getElementById('menuBtn');
+
+function openMenu() { menu.classList.add('open'); overlay.classList.add('show'); menu.style.transition = ''; }
+function closeMenu() { menu.classList.remove('open'); overlay.classList.remove('show'); menu.style.left = ''; }
+
+menuBtn.addEventListener('click', openMenu);
+overlay.addEventListener('click', closeMenu);
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+// ----- Swipe / drag to open and close -----
+let startX = 0, currentX = 0, dragging = false, openedAtStart = false;
+const EDGE = 30;     // swipe from the left edge to open
+const WIDTH = 270;
+
+document.addEventListener('touchstart', e => {
+  startX = e.touches[0].clientX;
+  openedAtStart = menu.classList.contains('open');
+  if (openedAtStart || startX < EDGE) { dragging = true; menu.style.transition = 'none'; }
+}, { passive: true });
+
+document.addEventListener('touchmove', e => {
+  if (!dragging) return;
+  currentX = e.touches[0].clientX;
+  let diff = currentX - startX;
+  let pos = openedAtStart ? Math.min(0, diff) : Math.min(0, -WIDTH + diff);
+  pos = Math.max(-WIDTH, pos);
+  menu.style.left = pos + 'px';
+  overlay.classList.add('show');
+  overlay.style.opacity = 1 + pos / WIDTH;
+}, { passive: true });
+
+document.addEventListener('touchend', () => {
+  if (!dragging) return;
+  dragging = false;
+  menu.style.transition = '';
+  overlay.style.opacity = '';
+  const moved = currentX - startX;
+  const shouldOpen = openedAtStart ? moved > -WIDTH / 3 : moved > WIDTH / 3;
+  menu.style.left = '';
+  if (shouldOpen) openMenu(); else closeMenu();
+  currentX = startX;
+});
+
+// ----- Contact form -----
+document.getElementById('contactForm').addEventListener('submit', e => {
   e.preventDefault();
-  var ok=true;
-  errName.textContent='';errEmail.textContent='';errMsg.textContent='';
-  if(!name.value.trim()){errName.textContent='Enter your name';ok=false;}
-  var pattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if(!pattern.test(email.value.trim())){errEmail.textContent='Enter a valid email';ok=false;}
-  if(!msg.value.trim()){errMsg.textContent='Enter a message';ok=false;}
-  if(!ok){thanks.style.display='none';return;}
-  thanks.style.display='block';
-  form.reset();
+  alert('Thank you! We will contact you soon.');
+  e.target.reset();
 });
 </script>
 </body>
